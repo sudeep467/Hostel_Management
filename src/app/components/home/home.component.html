@@ -1,0 +1,121 @@
+<div class="home-container">
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Welcome to Sunrise Hostel</h1>
+                <p class="hero-subtitle">Your home away from home with premium facilities and comfort</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Our Facilities</h2>
+            <div class="facilities-grid">
+                <mat-card class="facility-card card-hover" *ngFor="let facility of facilities">
+                    <mat-card-content class="facility-content">
+                        <h3 class="facility-title">{{ facility.title }}</h3>
+                        <p class="facility-description">{{ facility.description }}</p>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding" style="background-color: white;">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3 class="contact-subtitle">Get In Touch</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <span>+91 98765 43210</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>info&#64;sunrisehostel.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>123 College Street, University Area, City - 560001</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>Office Hours: 9:00 AM - 6:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3 class="contact-subtitle">Send a Message</h3>
+                    <form [formGroup]="contactForm" (ngSubmit)="onContactSubmit()">
+                        <div class="form-row">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>Your Name</mat-label>
+                                <input matInput formControlName="contactName">
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-row">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>Email</mat-label>
+                                <input matInput formControlName="contactEmail" type="email">
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-row">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>Message</mat-label>
+                                <textarea matInput formControlName="contactMessage" rows="4"></textarea>
+                            </mat-form-field>
+                        </div>
+
+                        <button mat-raised-button color="primary" type="submit" [disabled]="!contactForm.valid">
+                            Send Message
+                        </button>
+                    </form>
+
+                    <div *ngIf="contactSubmitted" class="success-alert">
+                        Thank you for your message! We'll get back to you soon.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section-padding testimonials-section">
+        <div class="container">
+            <h2 class="section-title">What Our Residents Say</h2>
+            <div class="testimonials-grid">
+                <mat-card class="testimonial-card" *ngFor="let testimonial of testimonials">
+                    <mat-card-content>
+                        <div class="quote-icon">
+                            <mat-icon>format_quote</mat-icon>
+                        </div>
+                        <p class="testimonial-text">{{ testimonial.text }}</p>
+                        <div class="testimonial-author">
+                            <div class="author-name">{{ testimonial.name }}</div>
+                            <div class="author-title">{{ testimonial.title }}</div>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Join Our Community?</h2>
+                <p class="cta-text">Apply now to secure your spot in our premium hostel facility.</p>
+                <button mat-raised-button color="primary" routerLink="/new-application" class="cta-button">
+                    <mat-icon>how_to_reg</mat-icon>
+                    Apply Now
+                </button>
+            </div>
+        </div>
+    </section>
+</div>

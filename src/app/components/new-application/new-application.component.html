@@ -1,0 +1,127 @@
+<div class="application-container">
+    <div class="container">
+        <div style="text-align: center; margin: 40px 0;">
+            <h1 class="page-title">New Hostel Application</h1>
+            <p style="color: #666; font-size: 1.1rem;">Please fill out all required information</p>
+        </div>
+
+        <div class="form-container">
+            <form [formGroup]="applicationForm" (ngSubmit)="onSubmit()">
+                <div class="form-grid">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Full Name</mat-label>
+                        <input matInput formControlName="name" required>
+                        <mat-error *ngIf="applicationForm.get('name')?.hasError('required')">
+                            Name is required
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Age</mat-label>
+                        <input matInput type="number" formControlName="age" required min="16" max="100">
+                        <mat-error *ngIf="applicationForm.get('age')?.hasError('required')">
+                            Age is required
+                        </mat-error>
+                        <mat-error *ngIf="applicationForm.get('age')?.hasError('min')">
+                            Minimum age is 16
+                        </mat-error>
+                        <mat-error *ngIf="applicationForm.get('age')?.hasError('max')">
+                            Maximum age is 100
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Date of Birth</mat-label>
+                        <input matInput [matDatepicker]="dobPicker" formControlName="dateOfBirth" required>
+                        <mat-datepicker-toggle matIconSuffix [for]="dobPicker"></mat-datepicker-toggle>
+                        <mat-datepicker #dobPicker></mat-datepicker>
+                        <mat-error *ngIf="applicationForm.get('dateOfBirth')?.hasError('required')">
+                            Date of birth is required
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Working Organization</mat-label>
+                        <input matInput formControlName="organization" required>
+                        <mat-error *ngIf="applicationForm.get('organization')?.hasError('required')">
+                            Organization is required
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Address</mat-label>
+                        <textarea matInput formControlName="address" required rows="3"></textarea>
+                        <mat-error *ngIf="applicationForm.get('address')?.hasError('required')">
+                            Address is required
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Deposit Amount</mat-label>
+                        <input matInput type="number" formControlName="depositAmount" required min="1000">
+                        <mat-error *ngIf="applicationForm.get('depositAmount')?.hasError('required')">
+                            Deposit amount is required
+                        </mat-error>
+                        <mat-error *ngIf="applicationForm.get('depositAmount')?.hasError('min')">
+                            Minimum deposit is ₹1,000
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Date of Joining</mat-label>
+                        <input matInput [matDatepicker]="joinPicker" formControlName="dateOfJoining" required>
+                        <mat-datepicker-toggle matIconSuffix [for]="joinPicker"></mat-datepicker-toggle>
+                        <mat-datepicker #joinPicker></mat-datepicker>
+                        <mat-error *ngIf="applicationForm.get('dateOfJoining')?.hasError('required')">
+                            Joining date is required
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="file-upload-section">
+                    <div class="upload-label">
+                        <mat-icon>upload_file</mat-icon>
+                        <span>Upload ID Proof</span>
+                    </div>
+
+                    <div class="upload-container">
+                        <button type="button" mat-raised-button color="primary" (click)="fileInput.click()">
+                            Browse Files
+                        </button>
+                        <input hidden type="file" #fileInput (change)="onFileSelected($event)">
+                        <span class="file-name" *ngIf="selectedFile">{{ selectedFile.name }}</span>
+                        <span class="file-instruction" *ngIf="!selectedFile">Accepted formats: PDF, JPG, PNG (Max:
+                            5MB)</span>
+                    </div>
+                </div>
+
+                <div class="terms-section">
+                    <mat-card style="background-color: #f8f9fa; border-left: 4px solid #1976d2;">
+                        <mat-card-content>
+                            <h3 style="color: #1976d2; margin-bottom: 15px;">
+                                <mat-icon style="vertical-align: middle; margin-right: 8px;"></mat-icon>
+                                Application Information
+                            </h3>
+                            <p style="margin-bottom: 8px;"><strong>Process:</strong> Your application will be processed
+                                within 48 hours</p>
+                            <p style="margin-bottom: 8px;"><strong>Deposit:</strong> Security deposit is refundable at
+                                the time of exit</p>
+                            <p><strong>Contact:</strong> For queries, call +91 98765 43210</p>
+                        </mat-card-content>
+                    </mat-card>
+                </div>
+
+                <div class="form-actions">
+                    <button mat-raised-button color="primary" type="submit"
+                        [disabled]="applicationForm.invalid || !selectedFile" class="submit-btn">
+                        Submit Application
+                    </button>
+                </div>
+            </form>
+
+            <div *ngIf="submissionSuccess" class="success-message">
+                Application submitted successfully! We will contact you shortly.
+            </div>
+        </div>
+    </div>
+</div>

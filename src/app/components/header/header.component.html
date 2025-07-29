@@ -1,0 +1,30 @@
+<mat-toolbar class="gradient-header">
+    <div class="container" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+        <h1 class="logo" routerLink="/" style="cursor: pointer; color: white; font-weight: 500;">
+            <mat-icon style="margin-right: 8px; vertical-align: middle;"></mat-icon>
+            Sunrise Hostel
+        </h1>
+
+        <nav class="nav-menu" style="display: flex; gap: 20px;">
+            <a mat-button routerLink="/home" style="color: white;" fragment="about">About</a>
+
+            <a mat-button routerLink="/home" style="color: white;" fragment="contact">Contact</a>
+
+            <button mat-button [matMenuTriggerFor]="applicationMenu" style="color: white;">
+                Application
+                <mat-icon></mat-icon>
+            </button>
+
+            <mat-menu #applicationMenu="matMenu">
+                <a mat-menu-item routerLink="/new-application">
+                    <mat-icon></mat-icon>
+                    <span>New Application</span>
+                </a>
+                <a mat-menu-item routerLink="/exit-hostel">
+                    <mat-icon></mat-icon>
+                    <span>Exit Hostel</span>
+                </a>
+            </mat-menu>
+        </nav>
+    </div>
+</mat-toolbar>

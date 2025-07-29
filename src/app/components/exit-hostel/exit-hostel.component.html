@@ -1,0 +1,103 @@
+<div class="exit-container">
+    <div class="container">
+        <div style="text-align: center; margin: 40px 0;">
+            <h1 class="page-title">Exit Hostel Application</h1>
+            <p
+                style="color: #7f8c8d; font-size: 1.15rem; margin-top: 25px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Complete your checkout process and request your deposit refund</p>
+        </div>
+
+        <div class="form-container">
+            <form [formGroup]="exitForm" (ngSubmit)="onSubmit()">
+                <div class="form-grid">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Full Name</mat-label>
+                        <input matInput formControlName="name" required>
+                        <mat-icon matSuffix>person</mat-icon>
+                        <mat-error *ngIf="exitForm.get('name')?.hasError('required')">
+                            Name is required
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Date of Birth</mat-label>
+                        <input matInput [matDatepicker]="dobPicker" formControlName="dateOfBirth" required>
+                        <mat-datepicker-toggle matIconSuffix [for]="dobPicker"></mat-datepicker-toggle>
+                        <mat-datepicker #dobPicker></mat-datepicker>
+                        <mat-error *ngIf="exitForm.get('dateOfBirth')?.hasError('required')">
+                            Date of birth is required
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Date of Joining</mat-label>
+                        <input matInput [matDatepicker]="joinPicker" formControlName="dateOfJoining" required>
+                        <mat-datepicker-toggle matIconSuffix [for]="joinPicker"></mat-datepicker-toggle>
+                        <mat-datepicker #joinPicker></mat-datepicker>
+                        <mat-error *ngIf="exitForm.get('dateOfJoining')?.hasError('required')">
+                            Joining date is required
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Date of Exit</mat-label>
+                        <input matInput [matDatepicker]="exitPicker" formControlName="dateOfExit" required>
+                        <mat-datepicker-toggle matIconSuffix [for]="exitPicker"></mat-datepicker-toggle>
+                        <mat-datepicker #exitPicker></mat-datepicker>
+                        <mat-error *ngIf="exitForm.get('dateOfExit')?.hasError('required')">
+                            Exit date is required
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Returned Deposit Amount</mat-label>
+                        <input matInput type="number" formControlName="returnedDepositAmount" required min="0">
+                        <mat-icon matSuffix>currency_rupee</mat-icon>
+                        <mat-error *ngIf="exitForm.get('returnedDepositAmount')?.hasError('required')">
+                            Deposit amount is required
+                        </mat-error>
+                        <mat-error *ngIf="exitForm.get('returnedDepositAmount')?.hasError('min')">
+                            Amount must be positive
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="checkout-summary">
+                    <mat-card
+                        style="background-color: #f8f9fa; border-left: 4px solid #3498db; border-radius: 10px; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);">
+                        <mat-card-content>
+                            <h3
+                                style="color: #3498db; margin-bottom: 18px; display: flex; align-items: center; font-weight: 500;">
+                                <mat-icon
+                                    style="vertical-align: middle; margin-right: 10px; color: #3498db;">info</mat-icon>
+                                Checkout Information
+                            </h3>
+                            <p style="margin-bottom: 14px; line-height: 1.6; color: #34495e;"><strong
+                                    style="color: #2c3e50; font-weight: 500;">Process:</strong> Your exit request will
+                                be processed within 24 hours</p>
+                            <p style="margin-bottom: 14px; line-height: 1.6; color: #34495e;"><strong
+                                    style="color: #2c3e50; font-weight: 500;">Deposit:</strong> Will be refunded after
+                                room inspection</p>
+                            <p style="line-height: 1.6; color: #34495e;"><strong
+                                    style="color: #2c3e50; font-weight: 500;">Contact:</strong> For queries, call +91
+                                98765 43210</p>
+                        </mat-card-content>
+                    </mat-card>
+                </div>
+
+                <div class="form-actions">
+                    <button mat-raised-button color="warn" type="submit" [disabled]="exitForm.invalid"
+                        class="submit-btn">
+                        <mat-icon>exit_to_app</mat-icon>
+                        Process Exit
+                    </button>
+                </div>
+            </form>
+
+            <div *ngIf="exitSuccess" class="success-message">
+                <mat-icon style="margin-right: 14px; font-size: 24px; color: #00b894;">check_circle</mat-icon>
+                <span>Exit request processed successfully! Your checkout has been completed.</span>
+            </div>
+        </div>
+    </div>
+</div>
